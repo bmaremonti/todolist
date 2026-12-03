@@ -122,7 +122,6 @@ def index():
         '<a href="/{url_tasks_prima_pagina}/1">Apri task #1</a>'"""
     )
 
-
 # Problema 2: due route separate con logica quasi identica invece di defaults
 # Unifica tasks_prima_pagina e tasks_pagina in una sola view function con due 
 # decoratori @app.route(...) e defaults={"pagina": 1}.
@@ -146,6 +145,19 @@ def dettaglio_task(id):
             return f"<h1>Task #{id}</h1><p>{TASKS[id]}</p>"
         else:            
             return "<h1>Task non trovato</h1>", 200
+
+# 5 
+# dettaglio_task      GET        /task/<int:id>         
+# index               GET        /                      
+# nuovo_task          GET, POST  /nuovo                 
+# static              GET        /static/<path:filename>
+# tasks_prima_pagina  GET        /tasks/<int:id>        
+# tasks_prima_pagina  GET        /tasks/pagina/<int:id> 
+@app.route("/nuovo", methods=["GET", "POST"])
+def nuovo_task():
+    return "<h1>Nuovo task</h1>"
+    
+
 
 if __name__=="__main__":
     app.run(debug=True)
