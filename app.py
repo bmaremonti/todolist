@@ -99,7 +99,7 @@ def es3():
 # ESERCIZI 4 =======================================================
 
 # File di partenza con problemi da risolvere: app.py
-from flask import Flask, redirect, url_for
+from flask import Flask, redirect, url_for, abort
 
 app = Flask(__name__)
 
@@ -135,16 +135,17 @@ def tasks_prima_pagina(id):
 # Correggi @app.route("/task/<int:id>") così che id in TASKS confronti interi con interi.
 # Problema 3: manca il converter int (quindi id arriva come str e il confronto fallisce!)
 # Problema 4: se il task non esiste, restituisce una stringa 200 invece di abort(404)
-@app.route("/task/<id>")
+@app.route("/task/<int:id>")
 def dettaglio_task(id):
     try:
         int(id)
     except:
-        pass
+        abort(500)
     else:
         if id in TASKS:
             return f"<h1>Task #{id}</h1><p>{TASKS[id]}</p>"
-        return "Task non trovato!"
+        else:            
+            return "<h1>Task non trovato</h1>", 200
 
 if __name__=="__main__":
     app.run(debug=True)
