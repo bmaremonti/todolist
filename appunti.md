@@ -38,7 +38,24 @@ Immagina di aprire il browser e andare su `http://127.0.0.1:5000/prova`:
 3. Prova a visitare un percorso che non hai definito, come `http://127.0.0.1:5000/non-esiste`: il browser mostrerà una pagina di errore **404 (Not Found)** perché non c'è nessuna rotta collegata a quell'indirizzo.
 
 ---
+## Esempio con `<h1>ciao</h1>`
 
+### `app.py`
+
+```python
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route("/prova")
+def test():
+    # Qui faccio tutti i miei bei calcoli
+    return "<h1>ciao</h1>"
+
+if __name__ == "__main__":
+    app.run(debug=True)
+```
+---
 ## Esempio completo con `render_template`
 
 ### `app.py`
