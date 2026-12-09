@@ -8,3 +8,5 @@
 - creata struttura base di cartelle (slide 10 - ho preso solo le cose che per ora conosco sclusi blueprints)
 - installazione sqlalchemy (ci proviamo!)
 - divisione file html con jinja
+- aggiunto pacchetto dotenv per lettura variabili in .env
+- abbandonata completamente idea sqlalchemy, troppa roba nuova tutta insieme, torno a sqlite3, 2 ore buttate nel cesso
