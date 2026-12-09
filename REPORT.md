@@ -3,3 +3,5 @@
 - generata chiave nel terminale (python -c "import secrets; print(secrets.token_hex(32))") e salvata in .env
 - inizializzato file config.py
 - creato nuovo branch "wip"
+- salvataggio flag cookie in config.py
+- aggiunto .env.example
