@@ -11,3 +11,5 @@
 - aggiunto pacchetto dotenv per lettura variabili in .env
 - abbandonata completamente idea sqlalchemy, troppa roba nuova tutta insieme, torno a sqlite3, 2 ore buttate nel cesso
 - aggiunto scripts/crea_db.py per inizializzare il database con user/email e password
+- form base
+- fix path in app.py con sys
