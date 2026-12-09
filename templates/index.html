@@ -1,32 +1,11 @@
-<!-- templates/index.html -->
-<!doctype html>
-<html lang="it">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Homepage | CSRF</title>
-  </head>
-  <body>
-    <h1>Todo List</h1>
-
-    <h2>Task</h2>
-    <ul>
-      {% for task in tasks %}
-      <li>{{ task }}</li>
-      {% endfor %}
-    </ul>
-
-    <h2>Form vulnerabile</h2>
-    <form action="{{ url_for('nuova_vulnerabile') }}" method="post">
-      <input type="text" name="titolo" />
-      <button type="submit">Aggiungi</button>
-    </form>
-
-    <h2>Form sicura</h2>
-    <form action="{{ url_for('nuova_sicura') }}" method="post">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
-      <input type="text" name="titolo" />
-      <button type="submit">Aggiungi</button>
-    </form>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+</body>
 </html>
