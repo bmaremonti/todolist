@@ -11,6 +11,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from config import Config
+from scripts.crea_db import crea_db
 
 SECRET_KEY = Config().SECRET_KEY
 
@@ -34,4 +35,6 @@ def profilo():
 
 
 if __name__=="__main__":
+
+    crea_db()
     app.run(debug=True)
