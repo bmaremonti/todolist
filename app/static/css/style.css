@@ -1,0 +1,31 @@
+:root {
+    --color-nav-footer: rgb(56, 56, 56);
+    --color-bg: rgb(116, 116, 116);
+    --color-hero: rgb(161, 161, 161);
+    --color-a: rgb(219, 219, 219);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-bg);
+    margin: 0;
+}
+
+a {
+    color: var(--color-a);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    background-color: var(--color-hero);
+}
+nav, footer {
+    background-color: var(--color-nav-footer);
+}

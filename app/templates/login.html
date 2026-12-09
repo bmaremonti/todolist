@@ -1,0 +1,11 @@
+{# Prima riga obbligatoria: indica che questo template eredita da base.html #}
+{% extends "base.html" %}
+
+{# Mantiene "Todo List" dal padre usando super() e aggiunge " - Home" #}
+{% block titolo %}{{ super() }} — Login{% endblock %}
+
+{% block content %}
+    <main>
+      <h2>login main</h2>
+    </main>
+{% endblock %}
