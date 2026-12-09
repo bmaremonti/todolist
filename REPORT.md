@@ -5,3 +5,4 @@
 - creato nuovo branch "wip"
 - salvataggio flag cookie in config.py
 - aggiunto .env.example
+- creata struttura base di cartelle (slide 10 - ho preso solo le cose che per ora conosco sclusi blueprints)
