@@ -6,4 +6,9 @@ try:
     with open(BASE_DIR / ".env", "r", encoding="utf-8") as f:
         SECRET_KEY = f.read()
 except:
-    print("Permesso negato")
+    SECRET_KEY = None # TODO controllare dopo se ha senso
+
+MAX_AGE = 60 * 60 # durata sessione 1 ora
+HTTPONLY = True # javascript bloccati
+SAMESITE = "Lax" # protezione da siti esterni
+SECURE = False 
