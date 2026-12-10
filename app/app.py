@@ -34,9 +34,6 @@ def registra():
 
             flash("Registrazione completata")
             return redirect(url_for("login"))
-        
-        else:            
-            flash("Dati inseriti non validi") # TODO delegare gli errori a chi di dovere e splittare i messaggi (solo in fase di registrazione!
     
     return render_template("registra.html")
 
