@@ -23,14 +23,15 @@ def registra():
 
 @app.route("/registra_nuovo_utente", methods=["GET", "POST"])
 def registra_nuovo_utente():
-    """ richiama le funzioni di validazione in fase di registrazione e
+    """ legge i dati dal from apllicando uno .strip(),
+    richiama le funzioni di validazione in fase di registrazione e
     restituisce il nuovo utente a validazione avvenuta"""
 
     # get dati dagli input del form di registrazione
-    username = request.form.get("username")
-    email = request.form.get("email")
-    password = request.form.get("password")
-    conferma_password = request.form.get("conferma_password")
+    username = request.form.get("username").strip()
+    email = request.form.get("email").strip()
+    password = request.form.get("password").strip()
+    conferma_password = request.form.get("conferma_password").strip()
 
     # aggiunta nuovo utente, se la validazione è passata
     if request.method == "POST":
