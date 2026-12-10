@@ -8,6 +8,7 @@
     <main>
       <form action="">
         <label for="user">user</label>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
         <input type="text">
         <label for="email">email</label>
         <input type="text">

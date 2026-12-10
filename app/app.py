@@ -1,5 +1,5 @@
 import sys
-from flask import Flask, render_template
+from flask import Flask, render_template, redirect, url_for
 from pathlib import Path
 
 # sto forzando il sys.path[0] a corrispondere alla root -> sys.path.insert(0, str(PROJECT_ROOT))
@@ -27,11 +27,29 @@ def login():
 
 @app.route("/registra")
 def registra():
+
+    registrato = True # TODO placeholder
+
+    if registrato:
+        return redirect(url_for("login"), code=200)
+    else:
+        return redirect(url_for("login"), code=200)
     return render_template("registra.html", csrf_token=SECRET_KEY)
 
 @app.route("/profilo")
 def profilo():
-    return render_template("profilo.html", csrf_token=SECRET_KEY)
+
+    registrato = True # TODO placeholder
+    loggato = True # TODO placeholder
+    
+    if registrato:
+        if loggato:
+            return render_template(url_for("profilo"), csrf_token=SECRET_KEY)
+        else:
+            return redirect(url_for("login"), code=200)
+    else:
+        return redirect(url_for("login"), code=200)
+    
 
 
 if __name__=="__main__":
