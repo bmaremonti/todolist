@@ -15,6 +15,7 @@ def valida_email_registrazione(email: str) -> bool:
 
     return bool(re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email))
 
+# esempio password valida da usare nei test di registrazione ChiaveTest99@!.
 def valida_password_registrazione(password: str) -> bool:
     """valida la password inserita in fase di registrazione
     Password: almeno 1 maiuscola, 1 minuscola, 1 numero e 1 simbolo tra quelli sicuri 
