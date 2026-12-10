@@ -8,14 +8,13 @@
     <main>
       <form action="{{ url_for('registra_nuovo_utente')}}" method="post">
         <label for="user">user</label>
-        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
-        <input type="text">
+        <input type="text" name="username">
         <label for="email">email</label>
-        <input type="text">
+        <input type="text" name="email">
         <label for="password">password</label>
-        <input type="text">
+        <input type="text" name="password">
         <label for="conferma-password">conferma password</label>
-        <input type="text">
+        <input type="text" name="conferma_password">
         <button>invia dati</button>
       </form>
     </main>

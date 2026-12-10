@@ -1,11 +1,7 @@
 from flask import Flask, render_template, redirect, url_for, flash, request
 from config import Config
 from scripts.crea_db import crea_db
-from scripts.validazioni import (
-    valida_email_registrazione,
-    valida_password_registrazione,
-    valida_username_registrazione
-)
+from scripts.validazioni import valida_registrazione
 
 SECRET_KEY = Config().SECRET_KEY
 
@@ -27,19 +23,25 @@ def registra():
 
 @app.route("/registra_nuovo_utente", methods=["GET", "POST"])
 def registra_nuovo_utente():
+    """ richiama le funzioni di validazione in fase di registrazione e
+    restituisce il nuovo utente a validazione avvenuta"""
 
+    # get dati dagli input del form di registrazione
+    username = request.form.get("username")
+    email = request.form.get("email")
+    password = request.form.get("password")
+    conferma_password = request.form.get("conferma_password")
+
+    # aggiunta nuovo utente, se la validazione è passata
     if request.method == "POST":
-        if valida_username_registrazione():
-            if valida_email_registrazione():
-                if valida_password_registrazione():
-                    flash("Registrazione completata")
-                    return redirect(url_for("login"))
-                else:
-                    flash("password non valida")
-            else:
-                flash("email non valida")
-        else:
-            flash("username non valido")
+        if valida_registrazione(
+            username=username,
+            email=email,
+            password=password,
+            conferma_password=conferma_password
+        ):
+            flash("Registrazione completata")
+            return redirect(url_for("login"))
 
 @app.route("/profilo")
 def profilo():
