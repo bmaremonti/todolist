@@ -27,6 +27,8 @@ def registra_nuovo_utente():
     richiama le funzioni di validazione in fase di registrazione e
     restituisce il nuovo utente a validazione avvenuta"""
 
+    # TODO capire dove/come/quando/perchè mettere messaggi di errore!
+    
     # get dati dagli input del form di registrazione
     username = request.form.get("username").strip()
     email = request.form.get("email").strip()
