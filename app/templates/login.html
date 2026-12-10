@@ -6,6 +6,9 @@
 
 {% block content %}
     <main>
+      {% for messaggio in get_flashed_messages() %}
+        <p>{{ messaggio }}</p>
+      {% endfor %}
       <h2>login main</h2>
     </main>
 {% endblock %}
