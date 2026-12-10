@@ -6,9 +6,17 @@
 
 {% block content %}
     <main>
-      <form action="{{ url_for('registra_nuovo_utente')}}" method="post">
+      <form action="{{ url_for('registra')}}" method="post">
+
         <label for="user">user</label>
-        <input type="text" name="username">
+        <input type="text" name="username" value="">
+
+        {# div
+              label 
+              input value {{ username }}
+              p {{ error }}
+          /div #}
+
         <label for="email">email</label>
         <input type="text" name="email">
         <label for="password">password</label>

@@ -20,6 +20,10 @@
         <h2>hero</h2>
     </section>
 
+    {% for messaggio in get_flashed_messages() %}
+        <p>{{ messaggio }}</p>
+    {% endfor %}
+
     {% block content %}{% endblock %}
 
     <footer>

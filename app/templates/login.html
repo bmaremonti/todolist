@@ -5,10 +5,7 @@
 {% block titolo %}{{ super() }} — Login{% endblock %}
 
 {% block content %}
-    <main>
-      {% for messaggio in get_flashed_messages() %}
-        <p>{{ messaggio }}</p>
-      {% endfor %}
+    <main>      
       <h2>login main</h2>
     </main>
 {% endblock %}

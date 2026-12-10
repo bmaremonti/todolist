@@ -1,0 +1,2 @@
+class Errore:
+    pass
