@@ -8,22 +8,42 @@
     <main>
       <form action="{{ url_for('registra')}}" method="post">
 
-        <label for="user">user</label>
-        <input type="text" name="username" value="">
+        <fieldset class="form-label-width">
 
-        {# div
-              label 
-              input value {{ username }}
-              p {{ error }}
-          /div #}
+          <div class="{% if errori.get('username') %}colore-testo-errore{% endif %}">
+            <label for="username">username</label>
+            <input id="username" type="text" name="username" value="{{ username }}">
+            <label><em>{{ errori.get("username", "") }}</em></label>
+          </div>
 
-        <label for="email">email</label>
-        <input type="text" name="email">
-        <label for="password">password</label>
-        <input type="text" name="password">
-        <label for="conferma-password">conferma password</label>
-        <input type="text" name="conferma_password">
-        <button>invia dati</button>
+          <div class="{% if errori.get('email') %}colore-testo-errore{% endif %}">
+            <label for="email">email</label>
+            <input id="email" type="text" name="email" value="{{ email }}">
+            <label><em>{{ errori.get("email", "") }}</em></label>
+          </div>
+
+          <div class="{% if errori.get('password') %}colore-testo-errore{% endif %}">
+            <label for="password">password</label>
+            <input id="password" type="password" name="password">
+            <label><em>{{ errori.get("password", "") }}</em></label>
+          </div>
+
+          <div class="{% if errori.get('conferma_password') %}colore-testo-errore{% endif %}">
+            <label for="conferma_password">conferma password</label>
+            <input id="conferma_password" type="password" name="conferma_password">
+            <label><em>{{ errori.get("conferma_password", "") }}</em></label>
+          </div>
+
+          <div>
+            <label></label>
+            <div>
+              <button type="submit">invia dati</button>
+              <a href="{{ url_for('registra')}}">refresh</a>
+            </div>
+            <label></label>
+          </div>
+
+        </fieldset>
       </form>
     </main>
 {% endblock %}

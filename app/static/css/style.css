@@ -5,6 +5,7 @@
     --color-bg: rgb(116, 116, 116);
     --color-hero: rgb(161, 161, 161);
     --color-a: rgb(219, 219, 219);
+    --color-text-errore: rgb(125, 38, 38);
 }
 
 *, *::before, *::after {
@@ -31,4 +32,14 @@ a:hover {
 }
 nav, footer {
     background-color: var(--color-nav-footer);
+}
+
+.colore-testo-errore {
+    color: var(--color-text-errore);
+}
+
+.form-label-width label {
+    display: inline-block;
+    min-width: 150px;
+    text-align: right;
 }

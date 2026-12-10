@@ -1,6 +1,6 @@
 """ RACCOLTA FUNZIONI USATE PER LA VALIDAZIONE DEI DATI NEI FORM """
 import re # le regex me le sto facendo scrivere dall'ai
-from errors import ErroriRegistrazione as e
+from scripts.errors import ErroriRegistrazione as e
 
 def valida_username_registrazione(username: str) -> bool:
     """valida lo username inserito in fase di registrazione
@@ -44,29 +44,29 @@ def valida_registrazione(
         username: str,
         email: str,
         password: str,
-        conferma_password: str) -> bool:
+        conferma_password: str) -> dict[str, str]:
     
-    """legge i dati del form ed esegue le validazioni per ogni campo.
-    Restituisce True se tutte le validazioni sono passate"""
+    """Valida i campi di registrazione e restituisce un dict {campo: messaggio_errore}.
+        Se il dizionario è vuoto, tutti i campi sono validi."""
 
-    errori = []
+    # sostituito il singolo valore bool di proima con il truthiness del dict
+    errori: dict[str, str] = {}
 
     if not valida_username_registrazione(username):
-        errori.append(e.USERNAME_NON_VALIDO)
-    else:
-        if not valida_email_registrazione(email):
-            pass # errore
-        else:
-            if not valida_password_registrazione(password):
-                pass # errore
-            else:
-                if not valida_conferma_password_registrazione(
-                    password,
-                    conferma_password):
-                    pass # errore
-                else:
-                    return True
-    return False # aggiungere qui dict errori
-# la key del dict è il name dell'input del form - il valore del dict è il value dell'input del form
+        errori["username"] = e.USERNAME_NON_VALIDO
+
+    if not valida_email_registrazione(email):
+        errori["email"] = e.EMAIL_NON_VALIDA
+
+    if not valida_password_registrazione(password):
+        errori["password"] = e.PASSWORD_NON_VALIDA
+
+    if not valida_conferma_password_registrazione(password, conferma_password):
+        errori["conferma_password"] = e.CONFERMA_PASSWORD_DIVERSA
+
+    return errori
+    # la key del dict è il name dell'input del form - il valore del dict è il value dell'input del form
+
+
 
 

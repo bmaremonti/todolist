@@ -19,6 +19,10 @@ def login():
 @app.route("/registra", methods=["GET", "POST"])
 def registra():
 
+    errori = {}
+    username = ""
+    email = ""
+
     if request.method == "POST":
 
         username = request.form.get("username").strip()
@@ -26,16 +30,24 @@ def registra():
         password = request.form.get("password")
         conferma_password = request.form.get("conferma_password")
 
-        if valida_registrazione(
+        # passo il return della validazione in una variabile
+        errori = valida_registrazione(
             username=username,
             email=email,
             password=password,
-            conferma_password=conferma_password):
+            conferma_password=conferma_password)
 
+        # se questa variabile è vuota, non ci sono errori
+        if not errori:
             flash("Registrazione completata")
             return redirect(url_for("login"))
-    
-    return render_template("registra.html")
+        
+    # passiamo gli errori nel render, così da poterli associare al value degli input del form
+    return render_template(
+        "registra.html",
+        errori=errori,
+        username=username,
+        email=email)
 
 @app.route("/profilo")
 def profilo():
