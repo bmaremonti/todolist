@@ -2,8 +2,6 @@ from flask import Flask, render_template, redirect, url_for
 from config import Config
 from scripts.crea_db import crea_db
 
-print("CIAO")
-
 SECRET_KEY = Config().SECRET_KEY
 
 app = Flask(__name__)
