@@ -32,7 +32,9 @@ def valida_password_registrazione(password: str) -> bool:
 
     return bool(re.match(pattern, password))
 
-def valida_conferma_password_registrazione(password: str, conferma_password: str) -> bool:
+def valida_conferma_password_registrazione(
+    password: str, 
+    conferma_password: str) -> bool:
     """confronta se gli input del form password e conferma password corrispondono"""
 
     return password == conferma_password

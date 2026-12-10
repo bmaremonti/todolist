@@ -28,15 +28,18 @@ def registra_nuovo_utente():
     restituisce il nuovo utente a validazione avvenuta"""
 
     # TODO capire dove/come/quando/perchè mettere messaggi di errore!
-    
+
     # get dati dagli input del form di registrazione
     username = request.form.get("username").strip()
-    email = request.form.get("email").strip()
+    email = request.form.get("email").strip().lower()
     password = request.form.get("password").strip()
     conferma_password = request.form.get("conferma_password").strip()
 
+    # return render_template("prova.html", check="intanto vediamo se qua ci arrivo") # OK!!
+    
     # aggiunta nuovo utente, se la validazione è passata
     if request.method == "POST":
+        # return render_template("prova.html", check="intanto vediamo se qua ci arrivo") # OK!
         if valida_registrazione(
             username=username,
             email=email,
@@ -45,6 +48,9 @@ def registra_nuovo_utente():
         ):
             flash("Registrazione completata")
             return redirect(url_for("login"))
+        
+    flash("Dati inseriti non validi") # TODO delegare gli errori a chi di dovere e splittare i messaggi (solo in fase di registrazione!)
+    return redirect(url_for("login"))
 
 @app.route("/profilo")
 def profilo():
