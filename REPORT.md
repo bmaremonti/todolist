@@ -12,4 +12,13 @@
 - abbandonata completamente idea sqlalchemy, troppa roba nuova tutta insieme, torno a sqlite3, 2 ore buttate nel cesso
 - aggiunto scripts/crea_db.py per inizializzare il database con user/email e password
 - form base
-- fix path in app.py con sys
+- fix path in app.py con sysù
+- gestione moduli interni con pyproject.toml e pip install -e . | non sarà corretto, ma lo capisco
+- arrivato al punto 4, onestamente non so come procedere, chi va dove e chi fa cosa. Per ora ho il link alla pagina per fare
+la registrazione. Seguo l'istinto e faccio un modulo con funzioni dedicate alle validazioni.
+- ho creato un file scripts/validazioni.py che richiamo in app.py 
+from scripts.validazioni import (
+    valida_email_registrazione,
+    valida_password_registrazione,
+    valida_username_registrazione
+)

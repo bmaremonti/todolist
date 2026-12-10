@@ -1,6 +1,11 @@
 from flask import Flask, render_template, redirect, url_for
 from config import Config
 from scripts.crea_db import crea_db
+from scripts.validazioni import (
+    valida_email_registrazione,
+    valida_password_registrazione,
+    valida_username_registrazione
+)
 
 SECRET_KEY = Config().SECRET_KEY
 
@@ -16,6 +21,7 @@ def login():
 
 @app.route("/registra")
 def registra():
+
     return render_template("registra.html", csrf_token=SECRET_KEY)
 
 @app.route("/profilo")
