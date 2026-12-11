@@ -13,25 +13,25 @@
           <div class="{% if errori.get('username') %}colore-testo-errore{% endif %}">
             <label for="username">username</label>
             <input id="username" type="text" name="username" value="{{ username }}">
-            <label><em>{{ errori.get("username", "") }}</em></label>
+            <span><em>{{ errori.get("username", "") }}</em></span>
           </div>
 
           <div class="{% if errori.get('email') %}colore-testo-errore{% endif %}">
             <label for="email">email</label>
             <input id="email" type="text" name="email" value="{{ email }}">
-            <label><em>{{ errori.get("email", "") }}</em></label>
+            <span><em>{{ errori.get("email", "") }}</em></span>
           </div>
 
           <div class="{% if errori.get('password') %}colore-testo-errore{% endif %}">
             <label for="password">password</label>
             <input id="password" type="password" name="password">
-            <label><em>{{ errori.get("password", "") }}</em></label>
+            <span><em>{{ errori.get("password", "") }}</em></span>
           </div>
 
           <div class="{% if errori.get('conferma_password') %}colore-testo-errore{% endif %}">
             <label for="conferma_password">conferma password</label>
             <input id="conferma_password" type="password" name="conferma_password">
-            <label><em>{{ errori.get("conferma_password", "") }}</em></label>
+            <span><em>{{ errori.get("conferma_password", "") }}</em></span>
           </div>
 
           <div>

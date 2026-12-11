@@ -38,8 +38,8 @@ nav, footer {
     color: var(--color-text-errore);
 }
 
-.form-label-width label {
+/* .form-label-width span {
     display: inline-block;
     min-width: 150px;
     text-align: right;
-}
+} */

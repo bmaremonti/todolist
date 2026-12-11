@@ -1,6 +1,6 @@
 from flask import Flask, render_template, redirect, url_for, flash, request
 from config import Config
-from scripts.crea_db import crea_db
+from scripts.crud import db_crea
 from scripts.validazioni import valida_registrazione
 
 SECRET_KEY = Config().SECRET_KEY
@@ -39,7 +39,10 @@ def registra():
 
         # se questa variabile è vuota, non ci sono errori
         if not errori:
-            flash("Registrazione completata")
+
+            # TODO password hashing
+            # TODO salva nuovo utente nel database
+
             return redirect(url_for("login"))
         
     # passiamo gli errori nel render, così da poterli associare al value degli input del form
@@ -70,5 +73,5 @@ def dashboard():
 
 if __name__=="__main__":
 
-    crea_db()
+    db_crea()
     app.run(debug=True)
