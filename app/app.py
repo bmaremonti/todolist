@@ -1,7 +1,7 @@
 from flask import Flask, render_template, redirect, url_for, flash, request
 from config import Config
 from scripts.crud import db_crea, db_inserisci_nuovo_utente
-from scripts.validazioni import valida_registrazione
+from scripts.validazioni import valida_registrazione, valida_esiste
 from scripts.errors import ErroriRegistrazione as e
 
 SECRET_KEY = Config().SECRET_KEY
@@ -20,37 +20,62 @@ def login():
 @app.route("/registra", methods=["GET", "POST"])
 def registra():
 
+    # 1 - INIT VARIABILI
     errori = {}
     username = ""
     email = ""
 
-    if request.method == "POST":
+    # 2 - CHECK METODO DI RICHIESTA
+    if request.method == "POST": 
 
+        # 3 - LEGGO I DATI DAL FORM
         username = request.form.get("username").strip()
         email = request.form.get("email").strip().lower()
         password = request.form.get("password")
-        conferma_password = request.form.get("conferma_password")
+        conferma_password = request.form.get("conferma_password")        
 
-        # passo il return della validazione in una variabile
+        # 4 - VALIDAZIONE I DATI INSERITI
         errori = valida_registrazione(
             username=username,
             email=email,
             password=password,
             conferma_password=conferma_password)
-
-        # se questa variabile è vuota, non ci sono errori
+        
+        # 5 - SE NON CI SONO ERRORI -> PROCEDO (il dict è vuoto)
         if not errori:
 
             # TODO password hashing
-            db_inserisci_nuovo_utente(
-                username,
-                email,
-                password,
-                password_hash="")
 
+            # 6 - CHECK ESISTENZA USER|EMAIL NEL DB. SE ESISTE, STOPPA QUESTA FUNZIONE
+            errori_esiste = valida_esiste(username, email)
+            if errori_esiste:
+
+                # 7 - AGGIORNO GLI ERRORI DIVISI PER USERNAME E EMAIL
+                # VERIFICHIAMO ANCHE SE LA CHIAVE ESISTE ALTRIMENTI UN BEL KEY ERROR!
+                if ("username" in errori_esiste) and (errori_esiste["username"]):
+                    errori["username"] = errori_esiste["username"]
+                if ("email" in errori_esiste) and (errori_esiste["email"]):
+                    errori["email"] = errori_esiste["email"]
+
+                return render_template(
+                        "registra.html",
+                        errori=errori,
+                        username=username,
+                        email=email)
+
+            # 8 - INSERISCO IL NUOVO UTENTE NEL DB
+            try:
+                db_inserisci_nuovo_utente(
+                    username,
+                    email,
+                    password_hash="prova")
+            except:
+                flash("errore qualsiasi")
+
+            # 9 - REDIRECT ALLA PAGINA DI LOGIN
             return redirect(url_for("login"))
         
-    # passiamo gli errori nel render, così da poterli associare al value degli input del form
+    # 10 - RENDER PAGINA DI REGISTRAZIONE
     return render_template(
         "registra.html",
         errori=errori,

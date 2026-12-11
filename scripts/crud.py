@@ -1,6 +1,7 @@
 import sqlite3
 from pathlib import Path
 from config import DB_PATH
+from typing import Literal
  
 
 def db_get_conn_cursor():
@@ -17,11 +18,11 @@ def db_crea():
 
     cursor.execute(
         """
-        CREATE TABLE IF NOT EXISTS user (
+        CREATE TABLE IF NOT EXISTS utenti (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             username TEXT NOT NULL UNIQUE,
             email TEXT NOT NULL UNIQUE,
-            password TEXT NOT NULL
+            password_hash TEXT NOT NULL
         )
         """
     )
@@ -29,44 +30,49 @@ def db_crea():
     conn.commit()   
     conn.close()
 
-def db_esiste(username: str, email: str) -> bool:
+def db_esiste(campo: Literal["username", "email"], getform) -> bool:
     """ verifica se uno user o email esiste già nel database.
     In fase di registrazione, blocca la registrazione se uno di questi due
     valori è già presente nel database. 
     Restituisce True se esiste e False se non esiste"""
 
-    conn, cursor = db_get_conn_cursor()
-    cursor.execute(
-        """SELECT username, email 
-        FROM utenti
-        WHERE username = ? OR email = ?
-        """,
-        (username, email)
-        )
-    
-    esiste = cursor.fetchall()
-    conn.close()
+    if campo == "username" or campo == "email":
+        conn, cursor = db_get_conn_cursor()
 
-    if esiste:
-        return True
-    else:
-        return False
+        cursor.execute(
+            f"""SELECT {campo} FROM utenti
+            WHERE {campo} = ? """,
+            (getform,) # TODO qui va il valore del form
+            )
+
+        esiste = cursor.fetchall() # True se non è vuoto
+        conn.close()
+
+        if esiste:
+            return True
+
+    return False
 
 
 def db_inserisci_nuovo_utente(
         username: str, 
-        email: str, 
-        password: str, 
+        email: str,
         password_hash: str
         ):
     
     """ inserisce un nuovo utente nel db"""
     conn, cursor = db_get_conn_cursor()
-    cursor.execute(
-        """INSERT INTO utenti 
-        (username, email, password, password_hash)
-        VALUE (?, ?, ?, ?)""",
-        (username, email, password, password_hash)
-    )
-    conn.commit()   
-    conn.close()
+
+    try:
+        cursor.execute(
+            """INSERT INTO utenti 
+            (username, email, password_hash)
+            VALUES (?, ?, ?)""",
+            (username, email, password_hash)
+        )
+        conn.commit()  
+    except sqlite3.IntegrityError as e:
+        conn.rollback()
+        raise e
+    finally:
+        conn.close()

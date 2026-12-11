@@ -66,12 +66,24 @@ def valida_registrazione(
     if not valida_conferma_password_registrazione(password, conferma_password):
         errori["conferma_password"] = e.CONFERMA_PASSWORD_DIVERSA
 
-    if db_esiste(username, email):
+    return errori
+    # la key del dict è il name dell'input del form - il valore del dict è il value dell'input del form
+
+def valida_esiste(username: str,email: str) -> dict: 
+    """Verifica se username o email esistono già nel database e associa
+        il relativo messaggio di errore ai campi già presenti.
+        Restituisce un dizionario con i messaggi di errore per i campi
+        trovati(username o email), oppure un dizionario vuoto se non ci sono duplicati."""
+    
+    errori = {}
+
+    if db_esiste(username):
         errori["username"] = e.USERNAME_ESISTENTE
+
+    if db_esiste(email):
         errori["email"] = e.EMAIL_ESISTENTE
 
     return errori
-    # la key del dict è il name dell'input del form - il valore del dict è il value dell'input del form
 
 
 
