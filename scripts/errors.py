@@ -18,8 +18,7 @@ class ErroriRegistrazione(MessaggiErrore):
     CONFERMA_PASSWORD_DIVERSA = (
         "La conferma password non coincide con la password."
     )
-    USERNAME_ESISTENTE = ("username già esistente.")
-    EMAIL_ESISTENTE = ("email già esistente")
+    ACCOUNT_ESISTENTE = ("Account già esistente.")
 
 
 class ErroriLogin(MessaggiErrore):

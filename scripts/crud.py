@@ -30,29 +30,6 @@ def db_crea():
     conn.commit()   
     conn.close()
 
-def db_esiste(campo: Literal["username", "email"], getform) -> bool:
-    """ verifica se uno user o email esiste già nel database.
-    In fase di registrazione, blocca la registrazione se uno di questi due
-    valori è già presente nel database. 
-    Restituisce True se esiste e False se non esiste"""
-
-    if campo == "username" or campo == "email":
-        conn, cursor = db_get_conn_cursor()
-
-        cursor.execute(
-            f"""SELECT {campo} FROM utenti
-            WHERE {campo} = ? """,
-            (getform,) # TODO qui va il valore del form
-            )
-
-        esiste = cursor.fetchall() # True se non è vuoto
-        conn.close()
-
-        if esiste:
-            return True
-
-    return False
-
 
 def db_inserisci_nuovo_utente(
         username: str, 
@@ -63,6 +40,17 @@ def db_inserisci_nuovo_utente(
     """ inserisce un nuovo utente nel db"""
     conn, cursor = db_get_conn_cursor()
 
+    # OK CON QUESTO VEDO ESATTAMENTE L'ERRORE IN RENDER sqlite3.IntegrityError
+    # sqlite3.IntegrityError: UNIQUE constraint failed: utenti.email
+
+    # cursor.execute(
+    # """INSERT INTO utenti 
+    # (username, email, password_hash)
+    # VALUES (?, ?, ?)""",
+    # (username, email, password_hash)
+    # )
+    # conn.close()
+
     try:
         cursor.execute(
             """INSERT INTO utenti 
@@ -71,8 +59,10 @@ def db_inserisci_nuovo_utente(
             (username, email, password_hash)
         )
         conn.commit()  
+
     except sqlite3.IntegrityError as e:
         conn.rollback()
-        raise e
+        raise
+    
     finally:
         conn.close()
