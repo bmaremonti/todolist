@@ -5,7 +5,9 @@
     --color-bg: rgb(116, 116, 116);
     --color-hero: rgb(161, 161, 161);
     --color-a: rgb(219, 219, 219);
-    --color-text-errore: rgb(125, 38, 38);
+    --color-text-errore: rgb(99, 7, 0);
+
+    --padding: 15px;
 }
 
 *, *::before, *::after {
@@ -29,6 +31,7 @@ a:hover {
 
 .hero {
     background-color: var(--color-hero);
+    padding: var(--padding);
 }
 nav, footer {
     background-color: var(--color-nav-footer);
@@ -38,8 +41,18 @@ nav, footer {
     color: var(--color-text-errore);
 }
 
+.div-errore {
+    padding: var(--padding);
+    color: var(--color-text-errore);
+    height: 3vh;
+}
+
 .form-label-width label {
     display: inline-block;
     min-width: 150px;
     text-align: right;
 }
+
+nav, main, footer {
+    padding: var(--padding);
+} 

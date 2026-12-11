@@ -16,7 +16,18 @@ def index():
 
 @app.route("/login")
 def login():
-    return render_template("login.html")
+
+    # 1 - INIT VARIABILI
+    errori = {}
+    username = ""
+    email = ""
+    password = ""
+
+    return render_template(
+        "login.html",
+        errori=errori,
+        username=username,
+        email=email)
 
 @app.route("/registra", methods=["GET", "POST"])
 def registra():
@@ -60,7 +71,6 @@ def registra():
             else:
                 return redirect(url_for("login"))
         
-    # 10 - RENDER PAGINA DI REGISTRAZIONE
     return render_template(
         "registra.html",
         errori=errori,

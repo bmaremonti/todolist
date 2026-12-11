@@ -5,7 +5,46 @@
 {% block titolo %}{{ super() }} — Login{% endblock %}
 
 {% block content %}
-    <main>      
-      <h2>login main</h2>
+    <main>
+      <h2>LOGIN</h2>
+      <form action="{{ url_for('registra')}}" method="post">
+
+        <fieldset class="form-label-width">
+
+          <div class="{% if errori.get('username') %}colore-testo-errore{% endif %}">
+            <label for="username">username</label>
+            <input id="username" type="text" name="username" value="{{ username }}">
+            <span><em>{{ errori.get("username", "") }}</em></span>
+          </div>
+
+          <div class="{% if errori.get('email') %}colore-testo-errore{% endif %}">
+            <label for="email">email</label>
+            <input id="email" type="text" name="email" value="{{ email }}">
+            <span><em>{{ errori.get("email", "") }}</em></span>
+          </div>
+
+          <div class="{% if errori.get('password') %}colore-testo-errore{% endif %}">
+            <label for="password">password</label>
+            <input id="password" type="password" name="password">
+            <span><em>{{ errori.get("password", "") }}</em></span>
+          </div>
+
+          <div class="{% if errori.get('conferma_password') %}colore-testo-errore{% endif %}">
+            <label for="conferma_password">conferma password</label>
+            <input id="conferma_password" type="password" name="conferma_password">
+            <span><em>{{ errori.get("conferma_password", "") }}</em></span>
+          </div>
+
+          <div>
+            <label></label>
+            <div>
+              <button type="submit">invia dati</button>
+              <a href="{{ url_for('registra')}}">refresh</a>
+            </div>
+            <label></label>
+          </div>
+
+        </fieldset>
+      </form>
     </main>
 {% endblock %}

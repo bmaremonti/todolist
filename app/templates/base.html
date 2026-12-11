@@ -17,17 +17,19 @@
     </nav>
 
     <section class="hero">
-        <h2>hero</h2>
+        <h1>HERO</h1>
     </section>
 
+    <div class="div-errore">
     {% for messaggio in get_flashed_messages() %}
-        <p>{{ messaggio }}</p>
+        <span><strong><em>{{ messaggio }}</em></strong></span>
     {% endfor %}
+    </div>
 
     {% block content %}{% endblock %}
 
     <footer>
-        <h2>footer</h2>
+        <h2>FOOTER</h2>
     </footer>
 
 </body>
