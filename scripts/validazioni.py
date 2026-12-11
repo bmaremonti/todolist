@@ -1,6 +1,7 @@
 """ RACCOLTA FUNZIONI USATE PER LA VALIDAZIONE DEI DATI NEI FORM """
 import re # le regex me le sto facendo scrivere dall'ai
 from scripts.errors import ErroriRegistrazione as e
+from scripts.crud import db_esiste
 
 def valida_username_registrazione(username: str) -> bool:
     """valida lo username inserito in fase di registrazione
@@ -64,6 +65,10 @@ def valida_registrazione(
 
     if not valida_conferma_password_registrazione(password, conferma_password):
         errori["conferma_password"] = e.CONFERMA_PASSWORD_DIVERSA
+
+    if db_esiste(username, email):
+        errori["username"] = e.USERNAME_ESISTENTE
+        errori["email"] = e.EMAIL_ESISTENTE
 
     return errori
     # la key del dict è il name dell'input del form - il valore del dict è il value dell'input del form

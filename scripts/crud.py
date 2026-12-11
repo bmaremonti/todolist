@@ -29,7 +29,7 @@ def db_crea():
     conn.commit()   
     conn.close()
 
-def db_verifica_se_esiste(username: str, email: str) -> bool:
+def db_esiste(username: str, email: str) -> bool:
     """ verifica se uno user o email esiste già nel database.
     In fase di registrazione, blocca la registrazione se uno di questi due
     valori è già presente nel database. 

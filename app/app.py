@@ -1,7 +1,8 @@
 from flask import Flask, render_template, redirect, url_for, flash, request
 from config import Config
-from scripts.crud import db_crea
+from scripts.crud import db_crea, db_inserisci_nuovo_utente
 from scripts.validazioni import valida_registrazione
+from scripts.errors import ErroriRegistrazione as e
 
 SECRET_KEY = Config().SECRET_KEY
 
@@ -41,7 +42,11 @@ def registra():
         if not errori:
 
             # TODO password hashing
-            # TODO salva nuovo utente nel database
+            db_inserisci_nuovo_utente(
+                username,
+                email,
+                password,
+                password_hash="")
 
             return redirect(url_for("login"))
         
