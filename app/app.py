@@ -1,3 +1,4 @@
+import time
 from flask import Flask, render_template, redirect, url_for, flash, request
 from config import Config
 from scripts.crud import db_crea, db_inserisci_nuovo_utente
@@ -7,8 +8,35 @@ from scripts.errors import ErroriRegistrazione as er
 
 SECRET_KEY = Config().SECRET_KEY
 
+lista_ip_client = {} # lista delle richieste ricevute
+
 app = Flask(__name__)
 app.config.from_object(Config)
+
+def imposta_tentativi(ip_client):
+    tentativi_max = 3
+
+    if ip_client not in lista_ip_client:
+        lista_ip_client[ip_client] = 1
+    else:
+        lista_ip_client[ip_client] += 1
+
+    tentativi_attuali = lista_ip_client[ip_client]
+
+    msg_1 = f"Tentativi effettuati = {tentativi_attuali}"
+
+    if tentativi_attuali < tentativi_max:
+        flash(msg_1)
+    else:
+        flash(f"{msg_1} - Tentativi esauriti")
+        lista_ip_client[ip_client] = 0
+
+    return tentativi_attuali
+
+def attesa():
+
+    attesa = 3
+    time.sleep(attesa)
 
 @app.route("/")
 def index():
@@ -16,18 +44,31 @@ def index():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
-
+    
     # 1 - INIT VARIABILI
     errori = {}
     username = ""
     email = ""
     password = ""
     
-    if request.method == "POST":
+    if request.method == "POST":        
+
         username = request.form.get("username").strip()
         email = request.form.get("email").strip().lower()
         password = request.form.get("password")
         conferma_password = request.form.get("conferma_password")
+
+        dati_verificati_in_db = False
+
+        if dati_verificati_in_db:
+            return redirect(url_for("profilo")) 
+        else:
+            ip_client = request.remote_addr
+            tentativi = imposta_tentativi(ip_client)
+
+            if tentativi == 3:
+                # attesa() # questo funziona, ma è agghiacciante!
+                pass
 
     return render_template(
         "login.html",
