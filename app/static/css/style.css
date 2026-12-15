@@ -43,7 +43,6 @@ nav, footer {
 
 .div-errore {
     padding: var(--padding);
-    color: var(--color-text-errore);
     height: 3vh;
 }
 

@@ -14,7 +14,7 @@ app.config.from_object(Config)
 def index():
     return render_template("index.html") #, csrf_token=SECRET_KEY
 
-@app.route("/login")
+@app.route("/login", methods=["GET", "POST"])
 def login():
 
     # 1 - INIT VARIABILI
@@ -22,6 +22,12 @@ def login():
     username = ""
     email = ""
     password = ""
+    
+    if request.method == "POST":
+        username = request.form.get("username").strip()
+        email = request.form.get("email").strip().lower()
+        password = request.form.get("password")
+        conferma_password = request.form.get("conferma_password")
 
     return render_template(
         "login.html",
@@ -41,10 +47,7 @@ def registra():
     if request.method == "POST": 
 
         # 3 - LEGGO I DATI DAL FORM
-        username = request.form.get("username").strip()
-        email = request.form.get("email").strip().lower()
-        password = request.form.get("password")
-        conferma_password = request.form.get("conferma_password")   
+        username, email, password, conferma_password = get_dati_form(request)
 
         # 4 - VALIDAZIONE I DATI INSERITI
         errori = valida_registrazione(
@@ -69,6 +72,7 @@ def registra():
                         username=username,
                         email=email)
             else:
+                flash("Registrazione avvenuta con successo.")
                 return redirect(url_for("login"))
         
     return render_template(
@@ -80,12 +84,12 @@ def registra():
 @app.route("/profilo")
 def profilo():
 
-    pass
+    return render_template("profilo.html")
 
 @app.route("/dashboard")
 def dashboard():
 
-    pass
+    return render_template("admin-dashboard.html")
 
 if __name__=="__main__":
 
