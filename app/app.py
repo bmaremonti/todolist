@@ -47,7 +47,10 @@ def registra():
     if request.method == "POST": 
 
         # 3 - LEGGO I DATI DAL FORM
-        username, email, password, conferma_password = get_dati_form(request)
+        username = request.form.get("username").strip()
+        email = request.form.get("email").strip().lower()
+        password = request.form.get("password")
+        conferma_password = request.form.get("conferma_password")
 
         # 4 - VALIDAZIONE I DATI INSERITI
         errori = valida_registrazione(
