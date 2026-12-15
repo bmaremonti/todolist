@@ -30,7 +30,29 @@ def db_crea():
     conn.commit()   
     conn.close()
 
+def db_cerca_utente(
+        username: str, 
+        email: str
+        ):
+    """Cerca un utente tramite username o email"""
 
+    conn, cursor = db_get_conn_cursor()
+
+    try:
+        cursor.execute(
+            """SELECT username, email, password_hash 
+            FROM utenti 
+            WHERE username = ? OR email = ?""",
+            (username, email)
+        )
+
+    except sqlite3.IntegrityError as e:
+        conn.rollback()
+        raise
+    
+    finally:
+        conn.close()
+    
 def db_inserisci_nuovo_utente(
         username: str, 
         email: str,
@@ -39,17 +61,6 @@ def db_inserisci_nuovo_utente(
     
     """ inserisce un nuovo utente nel db"""
     conn, cursor = db_get_conn_cursor()
-
-    # OK CON QUESTO VEDO ESATTAMENTE L'ERRORE IN RENDER sqlite3.IntegrityError
-    # sqlite3.IntegrityError: UNIQUE constraint failed: utenti.email
-
-    # cursor.execute(
-    # """INSERT INTO utenti 
-    # (username, email, password_hash)
-    # VALUES (?, ?, ?)""",
-    # (username, email, password_hash)
-    # )
-    # conn.close()
 
     try:
         cursor.execute(

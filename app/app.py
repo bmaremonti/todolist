@@ -8,13 +8,16 @@ from scripts.errors import ErroriRegistrazione as er
 
 SECRET_KEY = Config().SECRET_KEY
 
+TENTATIVI = 3
+ATTESA = 3 # in secondi
+
 lista_ip_client = {} # lista delle richieste ricevute
 
 app = Flask(__name__)
 app.config.from_object(Config)
 
 def imposta_tentativi(ip_client):
-    tentativi_max = 3
+    tentativi_max = TENTATIVI
 
     if ip_client not in lista_ip_client:
         lista_ip_client[ip_client] = 1
@@ -34,9 +37,7 @@ def imposta_tentativi(ip_client):
     return tentativi_attuali
 
 def attesa():
-
-    attesa = 3
-    time.sleep(attesa)
+    time.sleep(ATTESA)
 
 @app.route("/")
 def index():
@@ -58,6 +59,8 @@ def login():
         password = request.form.get("password")
         conferma_password = request.form.get("conferma_password")
 
+        # TODO 5.2 validazione dati login - boh poi vedremo chissà
+        
         dati_verificati_in_db = False
 
         if dati_verificati_in_db:
@@ -66,8 +69,8 @@ def login():
             ip_client = request.remote_addr
             tentativi = imposta_tentativi(ip_client)
 
-            if tentativi == 3:
-                # attesa() # questo funziona, ma è agghiacciante!
+            if tentativi == TENTATIVI:
+                attesa() # questo funziona, ma è agghiacciante!
                 pass
 
     return render_template(
